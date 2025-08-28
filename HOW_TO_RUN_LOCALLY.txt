@@ -1,0 +1,186 @@
+AI HR SYSTEM - LOCAL DEVELOPMENT SETUP GUIDE
+==============================================
+
+This guide will help you set up and run the AI HR System locally on your machine.
+
+PREREQUISITES
+=============
+- Python 3.9 or higher
+- Node.js 16 or higher
+- Git (for cloning the repository)
+- At least 4GB RAM (for AI models)
+
+STEP 1: CLONE AND SETUP PROJECT
+===============================
+1. Clone the repository:
+   git clone [your-repo-url]
+   cd ai-hr-system
+
+2. Run the setup script (recommended):
+   chmod +x setup.sh
+   ./setup.sh
+
+   OR manually follow steps below
+
+STEP 2: BACKEND SETUP (Python/FastAPI)
+======================================
+
+1. Navigate to backend directory:
+   cd backend
+
+2. Create virtual environment:
+   python3 -m venv venv
+
+3. Activate virtual environment:
+   # On macOS/Linux:
+   source venv/bin/activate
+   
+   # On Windows:
+   venv\Scripts\activate
+
+4. Install Python dependencies:
+   pip install -r requirements.txt
+
+5. Create .env file:
+   cat > .env << EOL
+   # AI HR System Environment Variables
+   SECRET_KEY=your-secret-key-here-change-in-production
+   DATABASE_URL=sqlite:///./ai_hr_system.db
+   OPENAI_API_KEY=your-openai-api-key-here
+   EOL
+
+6. Start the backend server:
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+   Backend will be available at: http://localhost:8000
+   API Documentation: http://localhost:8000/docs
+
+STEP 3: FRONTEND SETUP (React/TypeScript)
+=========================================
+
+1. Open a new terminal and navigate to frontend directory:
+   cd frontend
+
+2. Install Node.js dependencies:
+   npm install
+
+3. Start the frontend development server:
+   npm start
+
+   Frontend will be available at: http://localhost:3000
+
+STEP 4: VERIFY INSTALLATION
+===========================
+
+1. Check Backend:
+   curl http://localhost:8000/health
+   Expected response: {"status":"healthy","ai_services":"active"}
+
+2. Check Frontend:
+   Open http://localhost:3000 in your browser
+   You should see the AI HR System dashboard
+
+STEP 5: CONFIGURATION
+=====================
+
+1. OpenAI API Key (for AI features):
+   - Get API key from: https://platform.openai.com/api-keys
+   - Add to backend/.env file
+   - Restart backend server
+
+2. Database:
+   - SQLite database will be created automatically
+   - For production, change DATABASE_URL in .env
+
+STEP 6: TESTING THE SYSTEM
+==========================
+
+1. Dashboard: http://localhost:3000/
+2. Employees: http://localhost:3000/employees
+3. Onboarding: http://localhost:3000/onboarding
+4. Analytics: http://localhost:3000/analytics
+5. AI Chat: http://localhost:3000/ai-chat
+
+STEP 7: DEVELOPMENT WORKFLOW
+============================
+
+1. Backend changes:
+   - Edit files in backend/ directory
+   - Server auto-reloads on changes
+   - Check logs in terminal
+
+2. Frontend changes:
+   - Edit files in frontend/src/ directory
+   - Browser auto-reloads on changes
+   - Check console for errors
+
+3. Database changes:
+   - Edit models in backend/models.py
+   - Restart backend server
+   - Database tables auto-create
+
+TROUBLESHOOTING
+===============
+
+Common Issues and Solutions:
+
+1. Port already in use:
+   - Kill existing processes: pkill -f uvicorn
+   - Kill existing processes: pkill -f "npm start"
+   - Use different ports if needed
+
+2. Python dependencies issues:
+   - Upgrade pip: pip install --upgrade pip
+   - Clear cache: pip cache purge
+   - Reinstall: pip install -r requirements.txt --force-reinstall
+
+3. Node.js issues:
+   - Clear cache: npm cache clean --force
+   - Delete node_modules: rm -rf node_modules package-lock.json
+   - Reinstall: npm install
+
+4. Database issues:
+   - Delete database file: rm backend/ai_hr_system.db
+   - Restart backend server
+
+5. AI services not working:
+   - Check OpenAI API key in .env
+   - Verify internet connection
+   - Check API quota limits
+
+PERFORMANCE OPTIMIZATION
+=======================
+
+1. For development:
+   - Use --reload flag for auto-reload
+   - Enable debug logging
+
+2. For production:
+   - Remove --reload flag
+   - Use production database (PostgreSQL)
+   - Enable caching
+   - Use production-grade server (Gunicorn)
+
+SECURITY NOTES
+=============
+
+1. Never commit .env files
+2. Change default SECRET_KEY
+3. Use strong passwords
+4. Enable HTTPS in production
+5. Regular security updates
+
+SUPPORT AND DOCUMENTATION
+========================
+
+- Backend API docs: http://localhost:8000/docs
+- Frontend source: frontend/src/
+- Backend source: backend/
+- Database schema: backend/models.py
+- API endpoints: backend/main.py
+
+ENJOY DEVELOPING! 🚀
+====================
+
+Your AI HR System is now running locally!
+Both frontend and backend are ready for development and testing.
